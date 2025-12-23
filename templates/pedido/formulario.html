@@ -1,0 +1,164 @@
+<div class="card card-default">
+  <div class="card-header">
+    <h3 class="card-title">Registrar pedido</h3>
+  </div>
+  <div class="card-body">
+    <form action="/pedido/productos" method="post" class="row">
+      <div class="col-4">
+        <input type="hidden" name="id" value="<?= $pedido['id'] ?? 0 ?>">
+
+        <div class="row">
+          <div class="col-12 col-md-6">
+            <div class="">
+              <label for="fecha">Fecha</label>
+              <input type="text" name="fecha" id="fecha"
+                     value="<?= $pedido['fecha'] ?? '' ?>" class="form-control form-control-sm" disabled>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="">
+              <label for="codigo">Codigo</label>
+              <input type="text" name="codigo" id="codigo"
+                     value="<?= $pedido['codigo'] ?? '' ?>" class="form-control form-control-sm" disabled>
+            </div>
+          </div>
+          <div class="col-12 col-md-12">
+            <div class="">
+              <label for="cliente_id">Cliente</label>
+              <select name="cliente_id" id="cliente_id" class="form-control form-control-sm">
+                <?php foreach ($clientes as $cliente): ?>
+                <option value="<?= $cliente['id'] ?>"
+                <?= (($pedido['ccliente_id'] ?? 0) == $cliente['id']) ? 'selected' : '' ?>>
+                <?= $cliente['nombres'] ?> <?= $cliente['apellidos'] ?>
+                </option>
+                <?php endforeach; ?>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12 col-md-8">
+            <div class="">
+              <label for="detalle">Detalle</label>
+              <input type="text" name="detalle" id="detalle"
+                     value="<?= $pedido['detalle'] ?? '' ?>" class="form-control form-control-sm">
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="">
+              <label for="estado">Estado</label>
+              <select name="estado" id="estado" class="form-control form-control-sm">
+                <option value="pendiente"
+                <?= ($pedido['estado'] ?? '') == 'pendiente' ? 'selected' : '' ?>>pendiente</option>
+                <option value="en preparacion"
+                <?= ($pedido['estado'] ?? '') == 'en preparacion' ? 'selected' : '' ?>>en preparacion</option>
+                <option value="para entregar"
+                <?= ($pedido['estado'] ?? '') == 'para entregar' ? 'selected' : '' ?>>para entregar</option>
+                <option value="entregado"
+                <?= ($pedido['estado'] ?? '') == 'entregado' ? 'selected' : '' ?>>entregado</option>
+                <option value="cancelado"
+                <?= ($pedido['estado'] ?? '') == 'cancelado' ? 'selected' : '' ?>>cancelado</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-12 col-md-5">
+            <div class="">
+              <label for="forma_de_pago">Forma de pago</label>
+              <select name="forma_de_pago" id="forma_de_pago" class="form-control form-control-sm">
+                <option value="efectivo"
+                <?= ($pedido['forma_de_pago'] ?? '') == 'efectivo' ? 'selected' : '' ?>  >efectivo</option>
+                <option value="QR"
+                <?= ($pedido['forma_de_pago'] ?? '') == 'QR' ? 'selected' : '' ?>>QR</option>
+                <option value="transferencia"
+                <?= ($pedido['forma_de_pago'] ?? '') == 'transferencia' ? 'selected' : '' ?>>transferencia</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="">
+              <label for="monto_total">Monto total</label>
+              <input type="number" name="monto_total" id="monto_total"
+                     value="<?= $pedido['monto_total'] ?? 0 ?>" class="form-control form-control-sm" readonly>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="">
+              <label for="monto_total">Entrega</label>
+              <div class="form-check">
+                <input name="delivery" class="form-check-input" type="checkbox" id="delivery"
+                <?= ($pedido['delivery'] ?? '') == '1' ? 'checked' : '' ?>
+                >
+                <label class="form-check-label" for="delivery">Delivery</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="/pedido/productos" class="mt-2 btn btn-success btn-sm">Nuevo</a>
+        <button type="submit" class="mt-2 btn btn-primary btn-sm">Guardar</button>
+      </div>
+      <div class="col-8">
+        <div class="row">
+          <input type="hidden" name="id" value="<?= $pedido['id'] ?? 0 ?>">
+          <?php foreach($productos as $key => $item): ?>
+          <div class="col-12 col-md-4" id="producto-<?= $item['id'] ?>" onclick="agregarProducto">
+            <div class="info-box">
+              <img src="/assets/productos/<?= $item['imagen'] ?>" width="80" height="100" alt="" srcset="">
+              <div class="info-box-content">
+                <span class="info-box-text"><?= $item['nombre'] ?></span>
+                <span class="info-box-number">
+                  <?= $item['precio'] ?>
+                  .Bs
+                  <input type="hidden" name="productos[monto][]" value="<?= $item['precio'] ?>">
+                  <input type="hidden" name="productos[producto_id][]" value="<?= $item['id'] ?>">
+                  <input type="number" name="productos[cantidad][]"
+                         data-precio="<?= $item['precio'] ?>"
+                         data-id="<?= $item['id'] ?>"
+                         min="0" style="max-width: 60px; display: inline !important;" value="0"
+                         class="form-control jv-producto">
+                  <input type="number" name="productos[monto_total][]" id="total-<?= $item['id'] ?>"
+                         style="max-width: 75px; display: inline !important;" class="form-control" readonly>
+                </span>
+              </div>
+            </div>
+          </div>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const controls = document.querySelectorAll('.jv-producto');
+    controls.forEach((item) => {
+      item.addEventListener('click', (evt) => {
+        const $element = evt.target;
+        const id = Number($element.getAttribute('data-id'));
+        const $total = document.getElementById('total-' + id);
+
+        const value = Number($element.value);
+        const precio = Number($element.getAttribute('data-precio'));
+
+        $total.value = precio * value;
+        if (value > 0 && !evt.target.classList.contains('bg-olive')) {
+          evt.target.classList.add('bg-olive');
+        }
+
+        if (value === 0) {
+          evt.target.classList.remove('bg-olive');
+        }
+      })
+    })
+  });
+
+  const agregarProducto = (evt) => {
+    console.log(evt.target);
+  }
+</script>

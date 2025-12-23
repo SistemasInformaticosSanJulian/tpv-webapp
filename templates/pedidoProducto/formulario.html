@@ -1,0 +1,17 @@
+<form action="/pedido_producto" method="post">
+  <input type="hidden" name="id" value="<?= $pedido_producto['id'] ?? 0 ?>">
+  <label for="">Cantidad</label>
+  <input type="number" name="cantidad" id="cantidad" value="<?= $pedido_producto['cantidad'] ?? 0 ?>">
+  <label for="">Monto</label>
+  <input type="number" name="monto" id="monto" value="<?= $pedido_producto['monto'] ?? 0 ?>">
+  <label for="">Monto total</label>
+  <input type="number" name="monto_total" id="monto_total" value="<?= $pedido_producto['monto_total'] ?? 0 ?>">
+  <label for="">Pedido id</label>
+  <input type="number" name="pedido_id" id="pedido_id" value="<?= $pedido_producto['pedido_id'] ?? 0 ?>">
+  <label for="">Producto id</label>
+  <input type="number" name="producto_id" id="producto_id" value="producto_id">
+</form>
+
+<?php foreach($pedido_producto as $item): ?>
+<li> <?= $item['nombre']?> </li>
+<?php endforeach; ?>

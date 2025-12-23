@@ -1,0 +1,11 @@
+<form action="/orden_cocina" method="post">
+  <input type="hidden" name="id" value="<?= $orden_cocina['id'] ?? 0 ?>">
+  <label for="">Pedido id</label>
+  <input type="number" name="pedido_id" id="pedido_id" value="<?= $orden_cocina['pedido_id'] ?? 0 ?>">
+  <label for="">Fecha y hora</label>
+  <input type="datetime-local" name="fecha_hora" id="fecha_hora" value="<?= $orden_cocina['fecha_hora'] ?? 0 ?>">
+</form>
+
+<?php foreach($orden_cocina as $item): ?>
+<li> <?= $item['nombre']?> </li>
+<?php endforeach; ?>

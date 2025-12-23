@@ -1,0 +1,91 @@
+<div class="card card-default">
+  <div class="card-header">
+    <h3 class="card-title">Registrar productos</h3>
+  </div>
+  <div class="card-body">
+    <form action="/producto" method="post">
+      <input type="hidden" name="id" value="<?= $producto['id'] ?? 0 ?>">
+
+      <div class="row">
+        <div class="col-12 col-md-4">
+          <div class="mb-3">
+            <label for="nombre">Nombre</label>
+            <input type="text" name="nombre" id="nombre"
+                   value="<?= $producto['nombre'] ?? '' ?>" class="form-control">
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="mb-3">
+            <label for="descripcion">Descripcion</label>
+            <input type="text" name="descripcion" id="descripcion"
+                   value="<?= $producto['descripcion'] ?? '' ?>" class="form-control">
+          </div>
+        </div>
+        <div class="col-12 col-md-2">
+          <div class="mb-3">
+            <label for="precio">Precio</label>
+            <input type="number" name="precio" id="precio"
+                   value="<?= $producto['precio'] ?? 0 ?>" class="form-control">
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-md-4">
+          <div class="mb-3">
+            <label for="imagen">Imagen</label>
+            <input type="text" name="imagen" id="imagen"
+                   value="<?= $producto['imagen'] ?? '' ?>" class="form-control">
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="mb-3">
+            <label for="categoria_id">Categoria</label>
+            <select name="categoria_id" id="categoria_id" class="form-control">
+              <?php foreach ($categorias as $categoria): ?>
+              <option value="<?= $categoria['id'] ?>"
+              <?= (($producto['categoria_id'] ?? 0) == $categoria['id']) ? 'selected' : '' ?>>
+              <?= $categoria['nombre'] ?>
+              </option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <a href="/producto" class="mt-2 btn btn-success">Nuevo</a>
+      <button type="submit" class="mt-2 btn btn-primary">Guardar</button>
+    </form>
+  </div>
+</div>
+
+<div class="card card-default">
+  <div class="card-body">
+    <table class="table table-striped table-sm">
+      <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Precio .Bs</th>
+        <th>Categoria</th>
+        <th>Descripcion</th>
+        <th width="35"></th>
+      </tr>
+      </thead>
+      <tbody>
+      <?php foreach($productos as $item): ?>
+      <tr>
+        <td><?= $item['nombre']?></td>
+        <td><?= $item['precio']?></td>
+        <td><?= $item['categoria']?></td>
+        <td><?= $item['descripcion']?></td>
+        <td>
+          <a href="/producto/<?= $item['id'] ?>" class="btn btn-block btn-success btn-sm">Ver</a>
+        </td>
+      </tr>
+      <?php endforeach; ?>
+
+      </tbody>
+    </table>
+
+  </div>
+</div>

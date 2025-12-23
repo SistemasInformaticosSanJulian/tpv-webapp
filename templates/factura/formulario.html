@@ -1,0 +1,17 @@
+<form action="/factura" method="post">
+  <input type="hidden" name="id" value="<?= $factura['id'] ?? 0 ?>">
+  <label for="">Monto total</label>
+  <input type="number" name="monto_total" id="monto_total" value="<?= $factura['monto_total'] ?? 0 ?>">
+  <label for="">Fecha</label>
+  <input type="datetime-local" name="fecha" id="fecha" value="<?= $factura['fecha'] ?? 0 ?>">
+  <label for="">Cajero id</label>
+  <input type="number" name="cajero_id" id="cajero_id" value="<?= $factura['cajero_id'] ?? 0 ?>">
+  <label for="">Pedido id</label>
+  <input type="number" name="pedido_id" id="pedido_id" value="<?= $factura['pedido_id'] ?? 0 ?>">
+  <label for="">Cliuente id</label>
+  <input type="number" name="cliente_id" id="cliente_id" value="<?= $factura['cliente_id'] ?? 0 ?>">
+</form>
+
+<?php foreach($factura as $item): ?>
+<li> <?= $factura['nombre']?> </li>
+<?php endforeach; ?>

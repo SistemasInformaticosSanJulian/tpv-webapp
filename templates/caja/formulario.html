@@ -1,0 +1,147 @@
+<div class="card card-default">
+  <div class="card-header">
+    <h3 class="card-title">Apertura y cierre de caja</h3>
+  </div>
+
+  <div class="card-body">
+    <form action="/caja" method="post">
+      <input type="hidden" name="id" value="<?= $caja['id'] ?? 0 ?>">
+
+      <div class="row">
+        <div class="col-md-3">
+          <div class="form-group">
+            <label for="fecha_apertura">Fecha Apertura</label>
+            <input type="datetime-local" name="fecha_apertura" id="fecha_apertura"
+                   value="<?= $caja['fecha_apertura'] ?? '' ?>"
+                   class="form-control form-control-sm" readonly>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="form-group">
+            <label for="fecha_cierre">Fecha Cierre</label>
+            <input type="datetime-local" name="fecha_cierre" id="fecha_cierre"
+                   value="<?= $caja['fecha_cierre'] ?? '' ?>"
+                   class="form-control form-control-sm" readonly>
+          </div>
+        </div>
+        <div class="col-md-2"><label>Total apertura</label>
+          <input type="number" name="total_apertura" value="<?= $caja['total_apertura'] ?? 0 ?>"
+                 class="form-control form-control-sm" readonly>
+
+        </div>
+        <div class="col-md-2"><label>Total cierre</label>
+          <input type="number" name="total_cierre" value="<?= $caja['total_cierre'] ?? 0 ?>"
+                 class="form-control form-control-sm" readonly>
+
+        </div>
+
+      </div>
+
+      <hr>
+
+      <h5>Detalle de efectivo</h5>
+      <div class="row">
+        <div class="col-md-2"><label>Moneda 0.50</label>
+          <input type="number" name="moneda_050"
+                 class="form-control form-control-sm"
+                 value="<?= $caja['moneda_050'] ?? 0 ?>" min="0">
+        </div>
+        <div class="col-md-2"><label>Moneda 1</label>
+          <input type="number" name="moneda_1"
+                 class="form-control form-control-sm"
+                 value="<?= $caja['moneda_1'] ?? 0 ?>" min="0">
+        </div>
+        <div class="col-md-2"><label>Moneda 2</label>
+          <input type="number" name="moneda_2" class="form-control form-control-sm" value="<?= $caja['moneda_2'] ?? 0 ?>" min="0">
+        </div>
+        <div class="col-md-2"><label>Moneda 5</label>
+          <input type="number" name="moneda_5" class="form-control form-control-sm" value="<?= $caja['moneda_5'] ?? 0 ?>" min="0">
+        </div>
+        <div class="col-md-2"><label>Billete 10</label>
+          <input type="number" name="billete_10" class="form-control form-control-sm" value="<?= $caja['billete_10'] ?? 0 ?>" min="0">
+        </div>
+        <div class="col-md-2"><label>Billete 20</label>
+          <input type="number" name="billete_20" class="form-control form-control-sm" value="<?= $caja['billete_20'] ?? 0 ?>" min="0">
+        </div>
+        <div class="col-md-2"><label>Billete 50</label>
+          <input type="number" name="billete_50" class="form-control form-control-sm" value="<?= $caja['billete_50'] ?? 0 ?>" min="0">
+        </div>
+        <div class="col-md-2"><label>Billete 100</label>
+          <input type="number" name="billete_100" class="form-control form-control-sm" value="<?= $caja['billete_100'] ?? 0 ?>" min="0">
+        </div>
+        <div class="col-md-2"><label>Billete 200</label>
+          <input type="number" name="billete_200" class="form-control form-control-sm" value="<?= $caja['billete_200'] ?? 0 ?>" min="0">
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="row mt-3">
+        <div class="col-md-4">
+          <a href="/caja" class="btn btn-secondary btn-sm">Nuevo</a>
+          <?php if (!$caja): ?>
+          <button type="submit" name="estado" value="apertura" class="btn btn-success btn-sm">Guardar</button>
+          <?php endif; ?>
+          <?php if ($caja): ?>
+            <button type="submit" name="estado" value="cierre" class="btn btn-danger btn-sm">Cierre</button>
+          <?php endif; ?>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<hr>
+
+<div class="card">
+  <div class="card-header">
+    <h3 class="card-title">Historial de Cajas</h3>
+  </div>
+  <div class="card-body">
+    <table class="table table-bordered table-hover">
+      <thead>
+      <tr>
+        <th>Fecha Apertura</th>
+        <th>Fecha Cierre</th>
+        <th>0.50</th>
+        <th>1</th>
+        <th>2</th>
+        <th>5</th>
+        <th>10</th>
+        <th>20</th>
+        <th>50</th>
+        <th>100</th>
+        <th>200</th>
+        <th>Estado</th>
+        <th>Acción</th>
+      </tr>
+      </thead>
+      <tbody>
+      <?php foreach ($cajas as $c): ?>
+      <tr>
+        <td><?= date('d/m/Y H:i', strtotime($c['fecha_apertura'])) ?></td>
+        <td><?= $c['fecha_cierre'] ? date('d/m/Y H:i', strtotime($c['fecha_cierre'])) : '-' ?></td>
+        <td><?= $c['moneda_050'] ?></td>
+        <td><?= $c['moneda_1'] ?></td>
+        <td><?= $c['moneda_2'] ?></td>
+        <td><?= $c['moneda_5'] ?></td>
+        <td><?= $c['billete_10'] ?></td>
+        <td><?= $c['billete_20'] ?></td>
+        <td><?= $c['billete_50'] ?></td>
+        <td><?= $c['billete_100'] ?></td>
+        <td><?= $c['billete_200'] ?></td>
+        <td>
+          <?php if (empty($c['fecha_cierre'])): ?>
+          <span class="badge badge-warning">Abierta</span>
+          <?php else: ?>
+          <span class="badge badge-success">Cerrada</span>
+          <?php endif; ?>
+        </td>
+        <td><a href="/caja/<?= $c['id'] ?>" class="btn btn-info btn-sm">Ver</a></td>
+      </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+</div>

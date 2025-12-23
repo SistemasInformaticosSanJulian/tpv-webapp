@@ -1,0 +1,47 @@
+<div class="card card-default">
+  <div class="card-header">
+    <h3 class="card-title">Datos del cajero</h3>
+  </div>
+  <div class="card-body">
+    <form action="/cajero" method="post">
+      <input type="number" name="id" value="<?= $cajero['id'] ?? 0 ?>" hidden>
+      <input type="number" name="usuario_id" value="<?= $usuario['id'] ?? 0 ?>" hidden>
+      <input type="text" name="correo_electronico" value="<?= $usuario['nombre'] ?? '' ?>" hidden>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="nombres" class="">Nombres</label>
+            <input name="nombres" value="<?= $cajero['nombres'] ?? '' ?>" required id="nombres" type="text"
+                   class="form-control">
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="apellidos" class="">Apellidos</label>
+            <input name="apellidos" value="<?= $cajero['apellidos'] ?? '' ?>" id="apellidos" required
+                   class="form-control">
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label for="celular" class="">Celular</label>
+            <input name="celular" value="<?= $cajero['celular'] ?? '' ?>" id="celular" type="tel" class="form-control">
+          </div>
+        </div>
+        <div class="col-md-8">
+          <div class="mb-3">
+            <label for="direccion" class="">Direccion</label>
+            <input name="direccion" value="<?= $cajero['direccion'] ?? '' ?>" id="direccion" type="text"
+                   class="form-control">
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="mt-2 btn btn-primary">Guardar</button>
+    </form>
+  </div>
+</div>
